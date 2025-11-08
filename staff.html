@@ -13,19 +13,19 @@
             --bg-color: #F8F8F6; --primary-text: #1d1d1f; --primary-accent: #005A5A;
             --secondary-accent: #008080; --warm-accent: #D8B49B; --glass-bg: rgba(255, 255, 255, 0.6);
             --header-shadow: 0 8px 30px rgba(0, 0, 0, 0.07); --card-shadow: 0 20px 60px rgba(0,0,0,0.08);
-            --card-shadow-hover: 0 30px 80px rgba(0,0,0,0.12); --font-body: 'Inter', sans-serif;
-            --font-heading: 'Lora', serif; --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-body: 'Inter', sans-serif; --font-heading: 'Lora', serif; --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body { font-family: var(--font-body); background-color: var(--bg-color); color: var(--primary-text); line-height: 1.75; font-size: 17px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
         .container { max-width: 1150px; margin: 0 auto; padding: 0 2rem; }
         h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; line-height: 1.2; letter-spacing: -1px; }
-        h1 { font-size: clamp(3rem, 7vw, 4.5rem); }
-        h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); color: var(--primary-accent); margin-bottom: 1.5rem; text-align: center; }
+        h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+        h2 { font-size: clamp(2rem, 5vw, 3.2rem); color: var(--primary-accent); margin-bottom: 1.5rem; text-align: center; }
         h3 { font-size: 1.6rem; }
         p { max-width: 680px; margin-bottom: 1.5rem; }
         .section-intro { max-width: 650px; margin: 0 auto 5rem; text-align: center; color: #555; }
+        
         .header-container { position: fixed; top: 0.75rem; left: 0; right: 0; z-index: 1000; padding: 0 1rem; }
         .main-header { max-width: 1100px; margin: 0 auto; padding: 0.75rem 1rem; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: var(--header-shadow); }
         .navbar { display: flex; justify-content: space-between; align-items: center; }
@@ -35,6 +35,14 @@
         .nav-links a:hover { background-color: rgba(0,0,0,0.05); }
         .nav-links a.active { background: var(--primary-accent); color: white; }
         
+        .mobile-menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; color: var(--primary-text); cursor: pointer; z-index: 1002; }
+        .mobile-nav-panel { display: none; position: fixed; top: 0; right: 0; width: 80%; max-width: 320px; height: 100%; background: #fff; box-shadow: -10px 0 30px rgba(0,0,0,0.1); transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 1001; padding: 6rem 2rem 2rem; flex-direction: column; align-items: center; }
+        .mobile-nav-panel.active { transform: translateX(0); }
+        .mobile-nav-panel ul { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; text-align: center; width: 100%; }
+        .mobile-nav-panel a { font-size: 1.5rem; font-weight: 500; color: var(--primary-text); text-decoration: none; padding: 1rem; display: block; }
+        .mobile-nav-panel .close-btn { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2.5rem; background: none; border: none; color: #888; cursor: pointer; line-height: 1; }
+        body.mobile-menu-active { overflow: hidden; }
+
         .hero { position: relative; height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; background-color: #333; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%); mask-image: linear-gradient(to bottom, black 80%, transparent 100%); }
         .hero-background-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; overflow: hidden; }
         .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; background-attachment: scroll; opacity: 0; animation: crossfade 25s infinite; }
@@ -44,18 +52,32 @@
         .slide:nth-child(4) { background-image: url('images/hero-4.jpeg'); animation-delay: 15s; }
         .slide:nth-child(5) { background-image: url('images/hero-5.jpeg'); animation-delay: 20s; }
         @keyframes crossfade { 0% { opacity: 0; } 5% { opacity: 1; } 20% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
-        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(170deg, rgba(255,218,185,0.15), transparent 40%), linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.5)); z-index: -1; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.5)); z-index: -1; }
         .hero-content { max-width: 850px; padding: 2rem; padding-top: 6rem; }
         .hero h1 { text-shadow: 0 2px 15px rgba(0,0,0,0.3); }
         
-        .page-content-section { padding-top: 8rem; padding-bottom: 8rem; margin-top: -10vh; }
+        .page-content-section {
+            padding-top: 8rem;
+            padding-bottom: 8rem;
+            margin-top: -10vh;
+            background-color: transparent; /* THE FIX IS HERE */
+        }
         
-        .staff-section { background-color: #f0f4f4; position: relative; overflow: hidden; }
+        .staff-section {
+            background-color: #f0f4f4;
+            position: relative; 
+            overflow: hidden; 
+            padding-top: 2rem; /* Reduced padding since it's inside another section */
+            padding-bottom: 6rem;
+            border-radius: 24px; /* Optional: adds a nice touch */
+        }
+        
         .staff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 900px; margin: 4rem auto 0; position: relative; z-index: 2;}
         .staff-card { text-align: center; }
         .staff-card img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; box-shadow: 0 0 0 10px #f0f4f4, 0 15px 40px rgba(0,0,0,0.08); transition: var(--transition-smooth); border: 4px solid transparent; }
         .staff-card:hover img { transform: scale(1.08); border-color: var(--primary-accent); box-shadow: 0 0 0 10px #f0f4f4, 0 20px 50px rgba(0,0,0,0.15); }
-        .staff-card .role { font-weight: 500; color: #777; margin-bottom: 1rem; }
+        .staff-card h3 { color: var(--primary-accent); }
+        .staff-card .role { font-weight: 500; color: #777; margin-bottom: 1rem; font-family: var(--font-body); font-size: 1.1rem; }
         @keyframes moveBlob { 0%, 100% { transform: translate(0, 0) scale(1); } 25% { transform: translate(20px, -30px) scale(1.05); } 50% { transform: translate(-20px, 40px) scale(0.95); } 75% { transform: translate(30px, 10px) scale(1.02); } }
         .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.6; z-index: 1; }
         .blob1 { width: 400px; height: 400px; top: 10%; left: 15%; background: var(--secondary-accent); animation: moveBlob 25s infinite alternate; }
@@ -63,16 +85,35 @@
 
         footer { background: #1d1d1f; color: #a1a1a6; padding: 5rem 0 3rem; text-align: center; }
         .footer-content { display: flex; flex-direction: column; align-items: center; gap: 3rem; }
+        .social-icons { display: flex; gap: 2rem; }
+        .social-icons a { color: #a1a1a6; font-size: 1.5rem; transition: color 0.3s ease, transform 0.3s ease; text-decoration: none; }
+        .social-icons a:hover { color: white; transform: translateY(-4px); }
         .cqc-section { background: #2c2c2e; padding: 2rem; border-radius: 20px; max-width: 700px; width: 100%; }
         .cqc-logo { font-size: 1.5rem; font-weight: bold; border: 2px solid #a1a1a6; display: inline-block; padding: 0.5rem 1rem; }
         .cqc-overall span { display: block; font-size: 1.8rem; font-weight: bold; color: #f0ad4e; margin: 0.5rem 0; }
-        .footer-links a { color: #a1a1a6; margin: 0 1.5rem; text-decoration: none; transition: color 0.3s ease; }
+        .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+        .footer-links a { color: #a1a1a6; text-decoration: none; transition: color 0.3s ease; }
+        .footer-links a:hover { color: white; text-decoration: underline; }
         .copyright { font-size: 0.9rem; color: #6e6e73; }
         .animate-on-scroll { opacity: 0; transition: opacity 1s ease-out, transform 1s ease-out; }
         .fade-in { transform: translateY(50px); }
         .is-visible { opacity: 1; transform: translateY(0); }
-        @media (max-width: 992px) { .nav-links { display: none; } }
-        @media (max-width: 768px) { .header-container { display: none; } .page-content-section { margin-top: 0; padding-top: 8rem; } .staff-grid { grid-template-columns: 1fr; } }
+
+        @media (max-width: 1024px) { .nav-links a { font-size: 0.85rem; padding: 0.5rem 0.8rem; } }
+        @media (max-width: 992px) { .nav-links { display: none; } .mobile-menu-toggle { display: block; } }
+        @media (max-width: 768px) {
+            body { font-size: 16px; }
+            .header-container { padding: 0; top: 0; border-radius: 0; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--header-shadow); }
+            .main-header { padding: 0.75rem 1rem; border: none; box-shadow: none; background: none; backdrop-filter: none; }
+            .nav-logo { margin-left: 1rem; font-size: 1.4rem; }
+            .mobile-nav-panel { display: flex; }
+            .hero { height: 70vh; }
+            .page-content-section { margin-top: 0; padding-top: 5rem; padding-bottom: 5rem; }
+            .staff-section { background: #f0f4f4; padding-top: 0; }
+            .section-intro { margin-bottom: 3rem; }
+            h2 { font-size: 2.2rem; }
+            .staff-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -90,39 +131,44 @@
                     <li><a href="staff.html" class="active">Staff</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
+                <button class="mobile-menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
             </nav>
         </header>
     </div>
     
+    <div class="mobile-nav-panel">
+        <button class="close-btn" aria-label="Close menu">&times;</button>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="rooms.html">Rooms & Facilities</a></li>
+            <li><a href="activities.html">Activities</a></li>
+            <li><a href="catering.html">Catering</a></li>
+            <li><a href="staff.html">Staff</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
     <main>
         <section class="hero">
             <div class="hero-background-slider">
                 <div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div>
             </div>
-            <div class="hero::before"></div>
             <div class="hero-content animate-on-scroll fade-in">
                 <h1>Our Team</h1>
             </div>
         </section>
         
-        <section class="page-content-section staff-section" id="page-content">
-            <div class="blob blob1"></div><div class="blob blob2"></div>
-            <div class="container">
-                <div class="animate-on-scroll fade-in">
-                    <p class="section-intro">Our home is defined by the compassion and experience of our team, led by dedicated professionals who treat every resident like family. Our team includes our care staff, cook, and cleaners.</p>
-                </div>
-                <div class="staff-grid">
-                    <div class="staff-card animate-on-scroll fade-in" style="transition-delay: 0.1s;">
-                        <img src="images/sarah-king.jpg" alt="Headshot of Sarah King">
-                        <h3>Sarah King</h3>
-                        <p class="role">Manager</p>
-                        <p>Sarah has worked at St George’s House since 2008. She was promoted to Manager in 2021 after gaining her NVQ 5 in Management and Leadership. Sarah is supported by two deputies who ensure that the home is well-run and that standards are always high.</p>
+        <section class="page-content-section" id="page-content">
+            <div class="staff-section">
+                <div class="blob blob1"></div><div class="blob blob2"></div>
+                <div class="container">
+                    <div class="animate-on-scroll fade-in">
+                        <p class="section-intro">Our home is defined by the compassion and experience of our team, led by dedicated professionals who treat every resident like family. Our team includes our care staff, cook, and cleaners.</p>
                     </div>
-                    <div class="staff-card animate-on-scroll fade-in" style="transition-delay: 0.2s;">
-                        <img src="images/matthew-lindley.jpg" alt="Headshot of Matthew Lindley">
-                        <h3>Matthew Lindley</h3>
-                        <p class="role">Registered Provider</p>
-                        <p>Matthew has owned St George’s House since 2005. He ensures that the ethos of high-quality, personal care is maintained at all times. He works closely with the manager and staff to provide an environment that is both safe and happy.</p>
+                    <div class="staff-grid">
+                        <div class="staff-card animate-on-scroll fade-in" style="transition-delay: 0.1s;"><img src="images/sarah-king.jpg" alt="Headshot of Sarah King"><h3>Sarah King</h3><p class="role">Manager</p><p>Sarah has worked at St George’s House since 2008. She was promoted to Manager in 2021 after gaining her NVQ 5 in Management and Leadership. Sarah is supported by two deputies who ensure that the home is well-run and that standards are always high.</p></div>
+                        <div class="staff-card animate-on-scroll fade-in" style="transition-delay: 0.2s;"><img src="images/matthew-lindley.jpg" alt="Headshot of Matthew Lindley"><h3>Matthew Lindley</h3><p class="role">Registered Provider</p><p>Matthew has owned St George’s House since 2005. He ensures that the ethos of high-quality, personal care is maintained at all times. He works closely with the manager and staff to provide an environment that is both safe and happy.</p></div>
                     </div>
                 </div>
             </div>
@@ -141,7 +187,12 @@
                 <div class="cqc-overall">Overall rating: <span>Requires Improvement</span> <small>(11 Aug 2023)</small></div>
             </div>
             <div class="footer-links">
-                <a href="about.html">About Us</a><a href="rooms.html">Rooms</a><a href="staff.html">Staff</a><a href="contact.html">Contact</a>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="activities.html">Activities</a>
+                <a href="catering.html">Catering</a>
+                <a href="contact.html">Contact</a>
             </div>
             <div class="copyright">
                 <p style="margin-bottom:0.5rem; color:#888;">St George’s House, 8 Park Road, Tiverton, Devon EX16 6AU</p>
@@ -152,6 +203,16 @@
     
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileNav = document.querySelector('.mobile-nav-panel');
+            if (menuToggle && mobileNav) {
+                const closeBtn = mobileNav.querySelector('.close-btn');
+                const openMenu = () => mobileNav.classList.add('active');
+                const closeMenu = () => mobileNav.classList.remove('active');
+                menuToggle.addEventListener('click', openMenu);
+                closeBtn.addEventListener('click', closeMenu);
+            }
+            
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
             }, { threshold: 0.1 });

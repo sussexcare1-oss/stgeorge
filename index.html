@@ -4,12 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>St George’s House | A Home with Heart</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Lora:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
         :root {
             --bg-color: #F8F8F6; --primary-text: #1d1d1f; --primary-accent: #005A5A;
@@ -23,10 +21,11 @@
         body { font-family: var(--font-body); background-color: var(--bg-color); color: var(--primary-text); line-height: 1.75; font-size: 17px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
         .container { max-width: 1150px; margin: 0 auto; padding: 0 2rem; }
         h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; line-height: 1.2; letter-spacing: -1px; }
-        h1 { font-size: clamp(3rem, 7vw, 4.5rem); }
-        h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); color: var(--primary-accent); margin-bottom: 1.5rem; text-align: center; }
+        h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+        h2 { font-size: clamp(2rem, 5vw, 3.2rem); color: var(--primary-accent); margin-bottom: 1.5rem; text-align: center; }
         p { max-width: 680px; margin-bottom: 1.5rem; }
-        .section-intro { max-width: 650px; margin: 0 auto 5rem; text-align: center; color: #555; }
+        .section-intro { max-width: 650px; margin: 0 auto 4rem; text-align: center; color: #555; }
+        
         .header-container { position: fixed; top: 0.75rem; left: 0; right: 0; z-index: 1000; padding: 0 1rem; }
         .main-header { max-width: 1100px; margin: 0 auto; padding: 0.75rem 1rem; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: var(--header-shadow); }
         .navbar { display: flex; justify-content: space-between; align-items: center; }
@@ -36,42 +35,37 @@
         .nav-links a:hover { background-color: rgba(0,0,0,0.05); }
         .nav-links a.active { background: var(--primary-accent); color: white; }
         
-        .hero {
-            position: relative; height: 100vh; display: flex; align-items: center; justify-content: center;
-            text-align: center; color: white; background-color: #333; overflow: hidden;
-            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        .mobile-menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; color: var(--primary-text); cursor: pointer; z-index: 1002; }
+        .mobile-nav-panel {
+            display: none; position: fixed; top: 0; right: 0; width: 80%; max-width: 320px; height: 100%;
+            background: #fff; box-shadow: -10px 0 30px rgba(0,0,0,0.1); transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 1001; padding: 6rem 2rem 2rem;
+            flex-direction: column; align-items: center;
         }
-        .hero-background-slider {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -2; overflow: hidden;
-        }
-        .slide {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-size: cover; background-position: center; background-attachment: scroll;
-            opacity: 0; animation: crossfade 25s infinite; /* 5s per image * 5 images */
-        }
+        .mobile-nav-panel.active { transform: translateX(0); }
+        .mobile-nav-panel ul { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; text-align: center; width: 100%; }
+        .mobile-nav-panel a { font-size: 1.5rem; font-weight: 500; color: var(--primary-text); text-decoration: none; padding: 1rem; display: block; }
+        .mobile-nav-panel .close-btn { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2.5rem; background: none; border: none; color: #888; cursor: pointer; line-height: 1; }
+        body.mobile-menu-active { overflow: hidden; }
+
+        .hero { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; background-color: #333; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%); mask-image: linear-gradient(to bottom, black 80%, transparent 100%); }
+        .hero-background-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; overflow: hidden; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; background-attachment: scroll; opacity: 0; animation: crossfade 25s infinite; }
         .slide:nth-child(1) { background-image: url('images/hero-1.jpeg'); animation-delay: 0s; }
         .slide:nth-child(2) { background-image: url('images/hero-2.jpeg'); animation-delay: 5s; }
         .slide:nth-child(3) { background-image: url('images/hero-3.jpeg'); animation-delay: 10s; }
         .slide:nth-child(4) { background-image: url('images/hero-4.jpeg'); animation-delay: 15s; }
         .slide:nth-child(5) { background-image: url('images/hero-5.jpeg'); animation-delay: 20s; }
         @keyframes crossfade { 0% { opacity: 0; } 5% { opacity: 1; } 20% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
-
-        .hero::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(170deg, rgba(255,218,185,0.15), transparent 40%), linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.4));
-            z-index: -1;
-        }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(170deg, rgba(255,218,185,0.15), transparent 40%), linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.4)); z-index: -1; }
         .hero-content { max-width: 850px; padding: 2rem; padding-top: 6rem; }
         .hero h1 { text-shadow: 0 2px 15px rgba(0,0,0,0.3); }
-        .hero .tagline { font-size: 1.3rem; max-width: 600px; margin: 1.5rem auto 2.5rem; line-height: 1.8; color: rgba(255, 255, 255, 0.95); text-shadow: 1px 1px 3px rgba(0,0,0,0.2); }
+        .hero .tagline { font-size: 1.2rem; max-width: 600px; margin: 1.5rem auto 2.5rem; line-height: 1.8; color: rgba(255, 255, 255, 0.95); text-shadow: 1px 1px 3px rgba(0,0,0,0.2); }
         .hero .btn { background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent)); padding: 1rem 2.5rem; font-size: 1.1rem; border-radius: 50px; box-shadow: 0 8px 25px rgba(0,90,90,0.2); transition: all 0.3s ease; color: white; text-decoration: none; }
         .hero .btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(0,90,90,0.3); }
         
         .page-section { padding: 8rem 0; }
         #welcome { margin-top: -10rem; padding-top: 10rem; }
-
         .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
         .feature-card { background: #ffffff; padding: 3rem 2.5rem; border-radius: 24px; text-align: center; border: none; box-shadow: var(--card-shadow); transition: var(--transition-smooth); }
         .feature-card:hover { transform: translateY(-12px); box-shadow: var(--card-shadow-hover); }
@@ -89,14 +83,29 @@
         .cqc-section { background: #2c2c2e; padding: 2rem; border-radius: 20px; max-width: 700px; width: 100%; }
         .cqc-logo { font-size: 1.5rem; font-weight: bold; border: 2px solid #a1a1a6; display: inline-block; padding: 0.5rem 1rem; }
         .cqc-overall span { display: block; font-size: 1.8rem; font-weight: bold; color: #f0ad4e; margin: 0.5rem 0; }
-        .footer-links a { color: #a1a1a6; margin: 0 1.5rem; text-decoration: none; transition: color 0.3s ease; }
+        .footer-links { display: flex; gap: 2rem; }
+        .footer-links a { color: #a1a1a6; text-decoration: none; transition: color 0.3s ease; }
         .footer-links a:hover { color: white; }
         .copyright { font-size: 0.9rem; color: #6e6e73; }
         .animate-on-scroll { opacity: 0; transition: opacity 1s ease-out, transform 1s ease-out; }
         .fade-in { transform: translateY(50px); }
         .is-visible { opacity: 1; transform: translateY(0); }
-        @media (max-width: 992px) { .nav-links { display: none; } }
-        @media (max-width: 768px) { .header-container { display: none; } #welcome { margin-top: 0; padding-top: 8rem; } .split-section { grid-template-columns: 1fr; } .split-section .image-content { margin-bottom: 2rem; } }
+
+        @media (max-width: 1024px) { .nav-links a { font-size: 0.85rem; padding: 0.5rem 0.8rem; } }
+        @media (max-width: 992px) { .nav-links { display: none; } .mobile-menu-toggle { display: block; } }
+        @media (max-width: 768px) {
+            body { font-size: 16px; }
+            .header-container { padding: 0; top: 0; border-radius: 0; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--header-shadow); }
+            .main-header { padding: 0.75rem 1rem; border: none; box-shadow: none; background: none; backdrop-filter: none; }
+            .nav-logo { margin-left: 1rem; font-size: 1.4rem; }
+            .mobile-nav-panel { display: flex; }
+            .hero { height: 80vh; }
+            #welcome, .page-section { margin-top: 0; padding-top: 5rem; padding-bottom: 5rem; }
+            .split-section { grid-template-columns: 1fr; }
+            .split-section .image-content { margin-bottom: 2rem; }
+            .section-intro { margin-bottom: 3rem; }
+            h2 { font-size: 2.2rem; }
+        }
     </style>
 </head>
 <body>
@@ -114,21 +123,29 @@
                     <li><a href="staff.html">Staff</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
+                <button class="mobile-menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
             </nav>
         </header>
+    </div>
+
+    <div class="mobile-nav-panel">
+        <button class="close-btn" aria-label="Close menu">&times;</button>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="rooms.html">Rooms & Facilities</a></li>
+            <li><a href="activities.html">Activities</a></li>
+            <li><a href="catering.html">Catering</a></li>
+            <li><a href="staff.html">Staff</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
     </div>
     
     <main>
         <section class="hero">
             <div class="hero-background-slider">
-                <div class="slide"></div>
-                <div class="slide"></div>
-                <div class="slide"></div>
-                <div class="slide"></div>
-                <div class="slide"></div>
+                <div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div>
             </div>
-            <div class="hero::before"></div>
-            
             <div class="hero-content animate-on-scroll fade-in">
                 <h1><span id="typing-animation"></span></h1>
                 <p class="tagline">Experience exceptional residential care in Tiverton, where dignity, independence, and warmth have been our foundation for over 35 years.</p>
@@ -159,15 +176,12 @@
             </div>
         </section>
 
-        <!-- THIS IS THE RESTORED SECTION -->
         <section class="page-section" id="about">
             <div class="container split-section">
-                <div class="image-content animate-on-scroll fade-in" style="transition-delay: 0.2s;"><img src="images/about-us-image.jpeg" alt="A warm, welcoming community space"></div>
+                <div class="image-content animate-on-scroll fade-in" style="transition-delay: 0.2s;"><img src="images/about-us-image.jpg" alt="A warm, welcoming community space"></div>
                 <div class="text-content animate-on-scroll fade-in"><h2>A Residential Home with Distinction.</h2><p>St George’s House is a family-run home where our philosophy is simple: promote independence, privacy, and dignity within a secure and homely environment. Personal care is provided 24/7 by a team who respond with courtesy and respect.</p><p>We accept both long-term and respite residents, providing high-quality care with a personal touch that has defined us for over 35 years.</p></div>
             </div>
         </section>
-        <!-- END OF RESTORED SECTION -->
-
     </main>
     
     <footer>
@@ -195,6 +209,17 @@
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             if(document.getElementById('typing-animation')) { new Typed('#typing-animation', { strings: ['A Home with Heart.', 'Compassionate Living.', 'Your Next Chapter.'], typeSpeed: 60, backSpeed: 30, backDelay: 2000, startDelay: 500, loop: true, cursorChar: '|' }); }
+            
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileNav = document.querySelector('.mobile-nav-panel');
+            if (menuToggle && mobileNav) {
+                const closeBtn = mobileNav.querySelector('.close-btn');
+                const openMenu = () => mobileNav.classList.add('active');
+                const closeMenu = () => mobileNav.classList.remove('active');
+                menuToggle.addEventListener('click', openMenu);
+                closeBtn.addEventListener('click', closeMenu);
+            }
+            
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
             }, { threshold: 0.1 });
