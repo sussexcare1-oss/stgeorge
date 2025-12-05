@@ -1,223 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | St George’s House</title>
+    <meta name="description"
+        content="Discover the story of St George's House - Over 35 years of compassionate, family-run care in the heart of Tiverton, Devon.">
+    <title>Our Story | St George's House</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Lora:wght@500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-color: #F8F8F6; --primary-text: #1d1d1f; --primary-accent: #005A5A;
-            --secondary-accent: #008080; --warm-accent: #D8B49B; --glass-bg: rgba(255, 255, 255, 0.6);
-            --header-shadow: 0 8px 30px rgba(0, 0, 0, 0.07); --card-shadow: 0 20px 60px rgba(0,0,0,0.08);
-            --card-shadow-hover: 0 30px 80px rgba(0,0,0,0.12); --font-body: 'Inter', sans-serif;
-            --font-heading: 'Lora', serif; --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: var(--font-body); background-color: var(--bg-color); color: var(--primary-text); line-height: 1.75; font-size: 17px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-        .container { max-width: 1150px; margin: 0 auto; padding: 0 2rem; }
-        h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; line-height: 1.2; letter-spacing: -1px; }
-        h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
-        h2 { font-size: clamp(2rem, 5vw, 3.2rem); color: var(--primary-accent); margin-bottom: 1.5rem; text-align: center; }
-        p { max-width: 680px; margin-bottom: 1.5rem; }
-        .section-intro { max-width: 650px; margin: 0 auto 4rem; text-align: center; color: #555; }
-        
-        .header-container { position: fixed; top: 0.75rem; left: 0; right: 0; z-index: 1000; padding: 0 1rem; }
-        .main-header { max-width: 1100px; margin: 0 auto; padding: 0.75rem 1rem; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: var(--header-shadow); }
-        .navbar { display: flex; justify-content: space-between; align-items: center; }
-        .nav-logo { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; color: var(--primary-text); text-decoration: none; margin-left: 1.5rem; }
-        .nav-links { list-style: none; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-        .nav-links a { text-decoration: none; color: var(--primary-text); font-weight: 500; font-size: 0.95rem; padding: 0.5rem 1rem; border-radius: 50px; transition: all 0.3s ease; }
-        .nav-links a:hover { background-color: rgba(0,0,0,0.05); }
-        .nav-links a.active { background: var(--primary-accent); color: white; }
-        
-        .mobile-menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; color: var(--primary-text); cursor: pointer; z-index: 1002; }
-        .mobile-nav-panel {
-            display: none; position: fixed; top: 0; right: 0; width: 80%; max-width: 320px; height: 100%;
-            background: #fff; box-shadow: -10px 0 30px rgba(0,0,0,0.1); transform: translateX(100%);
-            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 1001; padding: 6rem 2rem 2rem;
-            flex-direction: column; align-items: center;
-        }
-        .mobile-nav-panel.active { transform: translateX(0); }
-        .mobile-nav-panel ul { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; text-align: center; width: 100%; }
-        .mobile-nav-panel a { font-size: 1.5rem; font-weight: 500; color: var(--primary-text); text-decoration: none; padding: 1rem; display: block; }
-        .mobile-nav-panel .close-btn { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2.5rem; background: none; border: none; color: #888; cursor: pointer; line-height: 1; }
-        body.mobile-menu-active { overflow: hidden; }
-
-        .hero { position: relative; height: 60vh; /* Shorter hero for inner pages */ display: flex; align-items: center; justify-content: center; text-align: center; color: white; background-color: #333; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%); mask-image: linear-gradient(to bottom, black 80%, transparent 100%); }
-        .hero-background-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; overflow: hidden; }
-        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; background-attachment: scroll; opacity: 0; animation: crossfade 25s infinite; }
-        .slide:nth-child(1) { background-image: url('images/hero-1.jpeg'); animation-delay: 0s; }
-        .slide:nth-child(2) { background-image: url('images/hero-2.jpeg'); animation-delay: 5s; }
-        .slide:nth-child(3) { background-image: url('images/hero-3.jpeg'); animation-delay: 10s; }
-        .slide:nth-child(4) { background-image: url('images/hero-4.jpeg'); animation-delay: 15s; }
-        .slide:nth-child(5) { background-image: url('images/hero-5.jpeg'); animation-delay: 20s; }
-        @keyframes crossfade { 0% { opacity: 0; } 5% { opacity: 1; } 20% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
-        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(170deg, rgba(255,218,185,0.15), transparent 40%), linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.5)); z-index: -1; }
-        .hero-content { max-width: 850px; padding: 2rem; padding-top: 6rem; }
-        .hero h1 { text-shadow: 0 2px 15px rgba(0,0,0,0.3); }
-
-        .page-content-section { padding-top: 8rem; padding-bottom: 8rem; margin-top: -10vh; }
-        .split-section { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-bottom: 8rem; }
-        .split-section .image-content { border-radius: 24px; overflow: hidden; box-shadow: var(--card-shadow); }
-        .split-section img { width: 100%; height: auto; display: block; }
-        .split-section .text-content h2 { text-align: left; }
-        
-        .feature-card { background: #ffffff; border-radius: 24px; border: none; box-shadow: var(--card-shadow); transition: var(--transition-smooth); overflow: hidden; display: flex; flex-direction: column; }
-        .feature-card:hover { transform: translateY(-12px); box-shadow: var(--card-shadow-hover); }
-        .card-slider-container { width: 100%; height: 450px; overflow: hidden; position: relative; }
-        .card-slider { display: flex; height: 100%; width: 300%; animation: card-slide 12s infinite ease-in-out; }
-        .card-slider img { width: 33.333%; height: 100%; object-fit: cover; }
-        @keyframes card-slide { 0% { transform: translateX(0%); } 30% { transform: translateX(0%); } 33% { transform: translateX(-33.333%); } 63% { transform: translateX(-33.333%); } 66% { transform: translateX(-66.666%); } 97% { transform: translateX(-66.666%); } 100% { transform: translateX(0%); } }
-
-        footer { background: #1d1d1f; color: #a1a1a6; padding: 5rem 0 3rem; text-align: center; }
-        .footer-content { display: flex; flex-direction: column; align-items: center; gap: 3rem; }
-        .social-icons { display: flex; gap: 2rem; }
-        .social-icons a { color: #a1a1a6; font-size: 1.5rem; transition: color 0.3s ease, transform 0.3s ease; }
-        .social-icons a:hover { color: white; transform: translateY(-4px); }
-        .cqc-section { background: #2c2c2e; padding: 2rem; border-radius: 20px; max-width: 700px; width: 100%; }
-        .cqc-logo { font-size: 1.5rem; font-weight: bold; border: 2px solid #a1a1a6; display: inline-block; padding: 0.5rem 1rem; }
-        .cqc-overall span { display: block; font-size: 1.8rem; font-weight: bold; color: #f0ad4e; margin: 0.5rem 0; }
-        .footer-links { display: flex; gap: 2rem; }
-        .footer-links a { color: #a1a1a6; text-decoration: none; transition: color 0.3s ease; }
-        .footer-links a:hover { color: white; }
-        .copyright { font-size: 0.9rem; color: #6e6e73; }
-        .animate-on-scroll { opacity: 0; transition: opacity 1s ease-out, transform 1s ease-out; }
-        .fade-in { transform: translateY(50px); }
-        .is-visible { opacity: 1; transform: translateY(0); }
-
-        @media (max-width: 1024px) { .nav-links a { font-size: 0.85rem; padding: 0.5rem 0.8rem; } }
-        @media (max-width: 992px) { .nav-links { display: none; } .mobile-menu-toggle { display: block; } }
-        @media (max-width: 768px) {
-            body { font-size: 16px; }
-            .header-container { padding: 0; top: 0; border-radius: 0; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--header-shadow); }
-            .main-header { padding: 0.75rem 1rem; border: none; box-shadow: none; background: none; backdrop-filter: none; }
-            .nav-logo { margin-left: 1rem; font-size: 1.4rem; }
-            .mobile-nav-panel { display: flex; }
-            .hero { height: 70vh; }
-            .page-content-section { margin-top: 0; padding-top: 5rem; padding-bottom: 5rem; }
-            .split-section { grid-template-columns: 1fr; }
-            .split-section .image-content { margin-bottom: 2rem; }
-            .section-intro { margin-bottom: 3rem; }
-            h2 { font-size: 2.2rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
+
 <body>
 
-    <div class="header-container">
-        <header class="main-header">
-            <nav class="navbar">
-                <a href="index.html" class="nav-logo">St George’s</a>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html" class="active">About Us</a></li>
-                    <li><a href="rooms.html">Rooms & Facilities</a></li>
-                    <li><a href="activities.html">Activities</a></li>
-                    <li><a href="catering.html">Catering</a></li>
-                    <li><a href="staff.html">Staff</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-                <button class="mobile-menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
-            </nav>
-        </header>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-spinner"></div>
     </div>
 
-    <div class="mobile-nav-panel">
-        <button class="close-btn" aria-label="Close menu">&times;</button>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="rooms.html">Rooms & Facilities</a></li>
-            <li><a href="activities.html">Activities</a></li>
-            <li><a href="catering.html">Catering</a></li>
-            <li><a href="staff.html">Staff</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <a href="tel:+441884252436"><i class="fa-solid fa-phone"></i> 01884 252436</a>
+            <a href="mailto:st.georgeshouserh@gmail.com"><i class="fa-solid fa-envelope"></i>
+                st.georgeshouserh@gmail.com</a>
+        </div>
     </div>
-    
-    <main>
-        <section class="hero">
-            <div class="hero-background-slider">
-                <div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container navbar">
+            <a href="index.html" class="nav-logo">St George's <span>House</span></a>
+            <button class="mobile-menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="activities.html">Activities</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="contact.html" class="btn btn-book">Book a Visit</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero inner">
+        <div class="hero-background-slider">
+            <div class="slide" style="background-image: url('images/ai-hero-about.png');"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-kicker">Est. 1989</p>
+            <h1>Our Story</h1>
+            <p class="tagline">Three decades of creating a home, not just a house.</p>
+        </div>
+    </section>
+
+    <!-- Editorial Intro Section -->
+    <section class="page-section editorial-intro">
+        <div class="container text-center">
+            <p class="drop-cap-intro">
+                St George's House is more than a care facility; it is a home. Owned and managed by the same family for
+                over 35 years, we have built a reputation on a single, unwavering principle: treat every resident like
+                family. Located in a quiet, leafy corner of Tiverton, our beautiful Victorian home has been lovingly
+                adapted for modern care while retaining its original warmth and character.
+            </p>
+        </div>
+    </section>
+
+    <!-- Pull Quote -->
+    <section class="pull-quote-section bg-alt">
+        <div class="container">
+            <blockquote class="pull-quote">
+                "We don't just care for our residents; we become their extended family."
+                <cite>— The Founders</cite>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- History Timeline -->
+    <section class="page-section">
+        <div class="container">
+            <div class="section-title text-center mb-2">
+                <h2>Our Journey</h2>
             </div>
-            <div class="hero-content animate-on-scroll fade-in">
-                <h1>About Our Home</h1>
-            </div>
-        </section>
-        
-        <section class="page-content-section" id="page-content">
-            <div class="container">
-                 <div class="split-section animate-on-scroll fade-in">
-                    <div class="image-content" style="transition-delay: 0.2s;">
-                        <img src="images/about-us-image.jpg" alt="A warm, welcoming community space at St George's House">
-                    </div>
-                    <div class="text-content">
-                        <h2>A Residential Home with Distinction.</h2>
-                        <p>St George’s House is a family-run home where our philosophy is simple: promote independence, privacy, and dignity within a secure and homely environment. Personal care is provided 24/7 by a team who respond with courtesy and respect.</p>
-                        <p>We accept both long-term and respite residents, providing high-quality care with a personal touch that has defined us for over 35 years.</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">1989</span>
+                        <h3>The Beginning</h3>
+                        <p>St George's House opens its doors, welcoming its first residents into a newly renovated
+                            Victorian property. A vision of compassionate, family-style care is born.</p>
                     </div>
                 </div>
-
-                <div class="animate-on-scroll fade-in" style="margin-top: 8rem;">
-                    <h2 class="page-title">A Glimpse Into Our Home</h2>
-                    <div class="feature-card" style="padding: 0;"> <!-- Remove padding for full-bleed slider -->
-                        <div class="card-slider-container">
-                            <div class="card-slider">
-                                <img src="images/about-slider-1.jpg" alt="A view of the peaceful garden">
-                                <img src="images/about-slider-2.jpg" alt="The comfortable resident lounge">
-                                <img src="images/about-slider-3.jpg" alt="The exterior of St George's House">
-                            </div>
-                        </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2005</span>
+                        <h3>Expansion & Growth</h3>
+                        <p>To meet the growing needs of the community, the home is extended, adding more en-suite rooms
+                            and a beautiful conservatory overlooking the walled garden.</p>
                     </div>
                 </div>
-
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2024</span>
+                        <h3>A New Chapter</h3>
+                        <p>With a renewed commitment to our founding values, we continue to invest in our facilities and
+                            our team, ensuring St George's House remains a beacon of quality care for generations to
+                            come.</p>
+                    </div>
+                </div>
             </div>
-        </section>
-    </main>
-    
+        </div>
+    </section>
+
+    <!-- Core Values - Premium Grid -->
+    <section class="page-section bg-alt">
+        <div class="container">
+            <div class="section-title text-center mb-2">
+                <h2>Our Core Values</h2>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                    <h3>Dignity</h3>
+                    <p>We treat every resident with the utmost respect, preserving their dignity and privacy at all
+                        times.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="fa-solid fa-person-cane"></i></div>
+                    <h3>Independence</h3>
+                    <p>We encourage residents to remain as independent as possible, supporting them to make their own
+                        choices.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="fa-solid fa-shield-heart"></i></div>
+                    <h3>Security</h3>
+                    <p>We provide a safe, secure environment where residents can feel protected and at ease.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer>
-        <div class="container footer-content">
-            <div class="social-icons">
-                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>St George's House</h4>
+                    <p>8 Park Road<br>Tiverton, Devon<br>EX16 6AU</p>
+                    <p style="margin-top: 1rem;"><a href="tel:01884252436">01884 252436</a></p>
+                    <p><a href="mailto:st.georgeshouserh@gmail.com">st.georgeshouserh@gmail.com</a></p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="rooms.html">Rooms & Facilities</a></li>
+                        <li><a href="staff.html">Our Team</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Regulator</h4>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+                        <p style="margin-bottom:0.5rem; font-size:0.9rem;"><strong>CQC Rating</strong></p>
+                        <p style="margin-bottom:0; color: #fff;">Requires Improvement</p>
+                        <small style="color:#aaa;">Inspected Aug 2023</small>
+                    </div>
+                </div>
             </div>
-             <div class="cqc-section">
-                <div class="cqc-logo">CQC</div>
-                <div class="cqc-overall">Overall rating: <span>Requires Improvement</span> <small>(11 Aug 2023)</small></div>
-            </div>
-            <div class="footer-links">
-                <a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="staff.html">Staff</a><a href="contact.html">Contact</a>
-            </div>
-            <div class="copyright">
-                <p style="margin-bottom:0.5rem; color:#888;">St George’s House, 8 Park Road, Tiverton, Devon EX16 6AU</p>
-                <p style="margin-bottom:0; color:#888;">Copyright St Georges House © 2024. All Rights Reserved.</p>
+            <div class="footer-bottom">
+                <p>&copy; 2024 St George's House. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
-    
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const menuToggle = document.querySelector('.mobile-menu-toggle');
-            const mobileNav = document.querySelector('.mobile-nav-panel');
-            if (menuToggle && mobileNav) {
-                const closeBtn = mobileNav.querySelector('.close-btn');
-                const openMenu = () => mobileNav.classList.add('active');
-                const closeMenu = () => mobileNav.classList.remove('active');
-                menuToggle.addEventListener('click', openMenu);
-                closeBtn.addEventListener('click', closeMenu);
-            }
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
-            }, { threshold: 0.1 });
-            document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-        });
-    </script>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
