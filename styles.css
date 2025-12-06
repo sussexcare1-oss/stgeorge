@@ -1294,4 +1294,14 @@ footer a:hover::after {
         padding-bottom: 2rem;
         /* Ensure space on mobile */
     }
+
+}
+
+/* CQC Widget */
+#cqc-real-widget {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    width: 100%;
 }
