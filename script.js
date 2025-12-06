@@ -1,7 +1,7 @@
-console.log("Script.js: Loaded");
+
 
 function init() {
-    console.log("Script.js: Init started");
+
 
     // Preloader
     const preloader = document.getElementById('preloader');
@@ -52,7 +52,7 @@ function init() {
     function loadGoogleAnalytics() {
         if (window.gaLoaded) return; // Prevent double loading
 
-        console.log("Script.js: Initializing Google Analytics...");
+
         const validId = 'G-GJW14BJZKP'; // Real ID
 
         const script = document.createElement('script');
@@ -66,11 +66,11 @@ function init() {
         gtag('config', validId);
 
         window.gaLoaded = true;
-        console.log("Script.js: Google Analytics Loaded");
+
     }
 
     // --- Cookie Consent Banner Logic ---
-    console.log("Script.js: Checking cookie consent...");
+
     const cookieConsent = localStorage.getItem('st_georges_cookie_consent');
 
     // Case 1: Already accepted
@@ -103,7 +103,7 @@ function init() {
         const acceptBtn = document.getElementById('accept-cookies');
         if (acceptBtn) {
             acceptBtn.addEventListener('click', () => {
-                console.log("Script.js: Consent ACCEPTED");
+
                 localStorage.setItem('st_georges_cookie_consent', 'true');
                 loadGoogleAnalytics(); // Trigger GA load
                 banner.classList.remove('show');
@@ -115,7 +115,7 @@ function init() {
         const declineBtn = document.getElementById('decline-cookies');
         if (declineBtn) {
             declineBtn.addEventListener('click', () => {
-                console.log("Script.js: Consent DECLINED");
+
                 localStorage.setItem('st_georges_cookie_consent', 'false');
                 banner.classList.remove('show');
                 setTimeout(() => banner.remove(), 600);
