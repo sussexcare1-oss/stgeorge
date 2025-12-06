@@ -1305,3 +1305,12 @@ footer a:hover::after {
     margin: 20px 0;
     width: 100%;
 }
+
+
+/* Premium Print Styles */
+@media print {
+    .main-header, .hero-background-slider, .footer-content, #cookie-banner, .btn { display: none !important; }
+    body, .hero { background: white !important; color: black !important; }
+    .hero-content { opacity: 1 !important; transform: none !important; color: black !important; text-shadow: none !important; }
+    a { text-decoration: underline; color: black !important; }
+}

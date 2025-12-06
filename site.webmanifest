@@ -1,0 +1,14 @@
+{
+    "name": "St George's House",
+    "short_name": "St George's",
+    "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ],
+    "theme_color": "#2A3D3B",
+    "background_color": "#FDFCFB",
+    "display": "standalone"
+}
