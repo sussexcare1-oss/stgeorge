@@ -490,7 +490,7 @@ a:hover {
 .tagline {
     font-size: 1.3rem;
     font-weight: 300;
-    opacity: 0.9;
+    color: rgba(255, 255, 255, 0.82);
     max-width: 600px;
     margin: 0 auto 2rem auto;
 }
@@ -1309,8 +1309,30 @@ footer a:hover::after {
 
 /* Premium Print Styles */
 @media print {
-    .main-header, .hero-background-slider, .footer-content, #cookie-banner, .btn { display: none !important; }
-    body, .hero { background: white !important; color: black !important; }
-    .hero-content { opacity: 1 !important; transform: none !important; color: black !important; text-shadow: none !important; }
-    a { text-decoration: underline; color: black !important; }
+
+    .main-header,
+    .hero-background-slider,
+    .footer-content,
+    #cookie-banner,
+    .btn {
+        display: none !important;
+    }
+
+    body,
+    .hero {
+        background: white !important;
+        color: black !important;
+    }
+
+    .hero-content {
+        opacity: 1 !important;
+        transform: none !important;
+        color: black !important;
+        text-shadow: none !important;
+    }
+
+    a {
+        text-decoration: underline;
+        color: black !important;
+    }
 }
