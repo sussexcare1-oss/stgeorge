@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.stgeorgeshouse.co.uk/sitemap.xml
+Sitemap: https://www.stgeorgesdevon.co.uk/sitemap.xml
