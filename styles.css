@@ -291,8 +291,10 @@ a:hover {
 
 .top-bar .container {
     display: flex;
-    justify-content: flex-end;
-    gap: 2rem;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
 }
 
 .top-bar a {
@@ -301,6 +303,13 @@ a:hover {
 
 .top-bar a:hover {
     color: var(--color-secondary);
+}
+
+.top-bar .top-address {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .main-header {
