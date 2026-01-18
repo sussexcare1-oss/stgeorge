@@ -24,7 +24,7 @@
 
     --radius-sm: 8px;
     --radius-md: 16px;
-    --header-height: 110px;
+    --header-height: 96px;
     --container-max: 1140px;
 }
 
@@ -326,15 +326,17 @@ a:hover {
 
 .navbar {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     width: 100%;
+    gap: 0;
 }
 
 .nav-logo {
     display: flex;
     align-items: center;
     margin-left: 0;
+    flex-shrink: 0;
 }
 
 .nav-logo span {
@@ -342,9 +344,11 @@ a:hover {
 }
 
 .nav-logo img {
-    height: 80px;
+    height: 64px;
     width: auto;
     display: block;
+    max-width: 45vw;
+    margin-right: 2rem;
 }
 
 .nav-links {
@@ -352,6 +356,12 @@ a:hover {
     gap: 2.5rem;
     list-style: none;
     align-items: center;
+    margin-left: auto;
+    flex-wrap: nowrap;
+}
+
+.nav-links li {
+    white-space: nowrap;
 }
 
 .nav-links a:not(.btn) {
@@ -522,7 +532,7 @@ a:hover {
 
 /* --- Content Sections --- */
 .page-section {
-    padding: 8rem 0;
+    padding: 6rem 0;
 }
 
 .bg-alt {
@@ -933,31 +943,7 @@ a:hover {
 }
 
 .gallery-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(42, 61, 59, 0.8), transparent);
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    padding: 1.5rem;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-.gallery-item:hover .gallery-overlay {
-    opacity: 1;
-}
-
-.gallery-overlay span {
-    color: #fff;
-    font-family: var(--font-heading);
-    font-size: 1.2rem;
-    transform: translateY(15px);
-    transition: transform 0.4s ease;
-}
-
-.gallery-item:hover .gallery-overlay span {
-    transform: translateY(0);
+    display: none;
 }
 
 /* Footer */
@@ -972,6 +958,13 @@ footer h4 {
     color: #fff;
     margin-bottom: 1.5rem;
     font-size: 1.1rem;
+}
+
+.footer-logo {
+    height: 70px;
+    width: auto;
+    display: block;
+    margin-bottom: 1.5rem;
 }
 
 footer ul {
@@ -1046,8 +1039,21 @@ footer a:hover::after {
         cursor: pointer;
     }
 
+    .top-bar {
+        padding: 0.6rem 0;
+        font-size: 0.78rem;
+    }
+
+    .top-bar .container {
+        gap: 0.8rem;
+    }
+
+    .nav-logo img {
+        height: 60px;
+    }
+
     .page-section {
-        padding: 5rem 1.5rem;
+        padding: 4rem 1.5rem;
     }
 
     h1 {
