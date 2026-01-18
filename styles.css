@@ -24,7 +24,7 @@
 
     --radius-sm: 8px;
     --radius-md: 16px;
-    --header-height: 90px;
+    --header-height: 110px;
     --container-max: 1140px;
 }
 
@@ -323,16 +323,19 @@ a:hover {
 }
 
 .nav-logo {
-    font-family: var(--font-heading);
-    font-size: 1.8rem;
-    font-weight: 500;
-    color: var(--color-primary);
-    letter-spacing: -0.02em;
-    margin-left: -1.5rem;
+    display: flex;
+    align-items: center;
+    margin-left: 0;
 }
 
 .nav-logo span {
     color: var(--color-secondary);
+}
+
+.nav-logo img {
+    height: 80px;
+    width: auto;
+    display: block;
 }
 
 .nav-links {
